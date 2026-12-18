@@ -1,0 +1,1290 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#070605">
+<title>MURUP VPN</title>
+
+<style>
+:root {
+    --gold: #f5c58d;
+    --gold-light: #ffe5bd;
+    --gold-dark: #a96d38;
+    --text: #f5e4d0;
+    --muted: #a38a72;
+    --panel: rgba(36,25,18,.78);
+    --border: rgba(219,166,112,.25);
+    --bg: #070605;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+
+.app {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 500px;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(116,65,33,.17), transparent 65%),
+        #070605;
+}
+
+.ambient {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background: rgba(194,115,55,.13);
+    filter: blur(100px);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: ambient 7s ease-in-out infinite alternate;
+}
+
+@keyframes ambient {
+    from { opacity: .35; scale: .8; }
+    to { opacity: .9; scale: 1.2; }
+}
+
+/* LIGHT PARTICLES */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffe2b6;
+    box-shadow: 0 0 12px 3px rgba(255,182,105,.55);
+    animation: particle 4s ease-in-out infinite;
+}
+
+.p1 { left: 12%; top: 20%; }
+.p2 { right: 12%; top: 33%; animation-delay: 1s; }
+.p3 { left: 25%; top: 65%; animation-delay: 2s; }
+.p4 { right: 25%; top: 72%; animation-delay: .5s; }
+.p5 { left: 75%; top: 18%; animation-delay: 1.5s; }
+
+@keyframes particle {
+    0%,100% { opacity: .15; transform: translateY(0) scale(.7); }
+    50% { opacity: 1; transform: translateY(-13px) scale(1.5); }
+}
+
+/* PAGE TRANSITIONS */
+
+.page {
+    position: absolute;
+    inset: 0;
+    padding:
+        max(18px, env(safe-area-inset-top))
+        22px
+        max(20px, env(safe-area-inset-bottom));
+
+    display: flex;
+    flex-direction: column;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity .4s ease, transform .4s ease, visibility .4s;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* COMMON HEADER */
+
+.topbar {
+    height: 58px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+}
+
+.back {
+    position: absolute;
+    left: 0;
+    width: 47px;
+    height: 47px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.035);
+    color: var(--gold-light);
+    font-size: 27px;
+    transition: .2s;
+}
+
+.back:active { transform: scale(.9); }
+
+.header-title {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    letter-spacing: 5px;
+    color: var(--gold-light);
+    text-shadow: 0 0 22px rgba(245,190,126,.25);
+}
+
+/* HOME */
+
+#home {
+    justify-content: space-between;
+}
+
+.hero {
+    position: absolute;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 100%;
+    height: 69%;
+    max-height: 690px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    animation: heroFloat 6s ease-in-out infinite;
+}
+
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 25px rgba(225,144,72,.25));
+    animation: imageAppear 1.4s ease both;
+}
+
+@keyframes heroFloat {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+@keyframes imageAppear {
+    from { opacity: 0; scale: .88; filter: blur(8px); }
+    to { opacity: 1; scale: 1; filter: drop-shadow(0 0 25px rgba(225,144,72,.25)); }
+}
+
+.home-buttons {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding-bottom: 5px;
+}
+
+.primary-btn {
+    height: 62px;
+    width: 100%;
+    border: 1px solid #ffe2b4;
+    border-radius: 19px;
+    color: #28170b;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    background: linear-gradient(130deg,#ffe6c0,#f5bd80,#d99453);
+    box-shadow: 0 0 22px rgba(239,169,102,.4), 0 0 55px rgba(239,169,102,.18);
+    position: relative;
+    overflow: hidden;
+    animation: buttonGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    50% {
+        box-shadow: 0 0 30px rgba(255,204,147,.8), 0 0 75px rgba(239,169,102,.4);
+    }
+}
+
+.primary-btn::after {
+    content: "";
+    position: absolute;
+    width: 45%;
+    height: 100%;
+    top: 0;
+    left: -100%;
+    background: linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+    transform: skewX(-20deg);
+    animation: buttonShine 4s infinite;
+}
+
+@keyframes buttonShine {
+    0%,60% { left: -100%; }
+    100% { left: 150%; }
+}
+
+.secondary-btn {
+    height: 62px;
+    width: 100%;
+    border-radius: 19px;
+    border: 1px solid rgba(220,164,106,.45);
+    background: linear-gradient(130deg,rgba(46,32,23,.9),rgba(17,13,10,.95));
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.primary-btn:active, .secondary-btn:active {
+    transform: scale(.975);
+}
+
+/* VPN HEADER */
+
+.vpn-header {
+    height: 165px;
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 4;
+}
+
+.vpn-header::before {
+    content: "";
+    position: absolute;
+    width: 245px;
+    height: 205px;
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    background: radial-gradient(
+        ellipse,
+        rgba(255,191,119,.4),
+        rgba(255,146,69,.19) 38%,
+        rgba(180,94,42,.06) 65%,
+        transparent 78%
+    );
+    filter: blur(27px);
+    animation: aura 3s ease-in-out infinite alternate;
+}
+
+@keyframes aura {
+    from { opacity: .45; scale: .88; }
+    to { opacity: 1; scale: 1.16; }
+}
+
+.vpn-logo {
+    width: 155px;
+    height: 155px;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    filter:
+        drop-shadow(0 0 9px rgba(255,190,115,.75))
+        drop-shadow(0 0 27px rgba(255,150,65,.5))
+        drop-shadow(0 0 55px rgba(255,130,45,.28));
+    animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    50% { translate: 0 -6px; }
+}
+
+/* CONNECTION AREA */
+
+.connection-area {
+    flex: 1;
+    min-height: 210px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbit {
+    position: absolute;
+    width: min(76vw,310px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(219,159,94,.12);
+    border-radius: 50%;
+    animation: rotate 22s linear infinite;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    top: 10%;
+    right: 13%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffe0a6;
+    box-shadow: 0 0 20px 7px rgba(237,172,103,.55);
+}
+
+.orbit2 {
+    position: absolute;
+    width: min(65vw,260px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(219,159,94,.19);
+    border-radius: 50%;
+    animation: rotate 15s linear infinite reverse;
+}
+
+.orbit3 {
+    position: absolute;
+    width: min(53vw,215px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(219,159,94,.12);
+    border-radius: 50%;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* POWER BUTTON */
+
+.connect-circle {
+    position: relative;
+    z-index: 3;
+    width: min(53vw,215px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(255,204,143,.7);
+    color: #ffe6c5;
+    background:
+        radial-gradient(circle at 35% 25%,rgba(255,227,188,.18),transparent 40%),
+        radial-gradient(circle,#302015,#160f0b 65%,#0a0807);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    box-shadow:
+        0 0 30px rgba(218,146,77,.2),
+        0 0 75px rgba(218,146,77,.15),
+        inset 0 0 35px rgba(223,155,91,.12);
+
+    transition: .4s;
+}
+
+.connect-circle::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,214,166,.18);
+}
+
+.connect-circle:active { scale: .96; }
+
+.power-icon {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 0 12px rgba(255,188,115,.7));
+}
+
+.connect-text {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.connect-circle.loading {
+    animation: connecting 1s ease-in-out infinite alternate;
+}
+
+@keyframes connecting {
+    to {
+        scale: 1.04;
+        box-shadow: 0 0 45px rgba(255,185,102,.7), 0 0 100px rgba(255,155,69,.35);
+    }
+}
+
+.vpn-status {
+    position: absolute;
+    top: calc(50% + min(31vw,125px));
+    width: 100%;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2.5px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #bd986d;
+    margin-right: 8px;
+    box-shadow: 0 0 12px rgba(218,163,105,.5);
+}
+
+.loading .status-dot {
+    animation: dotPulse .7s infinite alternate;
+}
+
+@keyframes dotPulse {
+    to { opacity: .25; scale: .7; }
+}
+
+/* SERVER CARD */
+
+.server-card {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px;
+    margin-bottom: 5px;
+    border-radius: 25px;
+    border: 1px solid var(--border);
+    background: linear-gradient(135deg,rgba(49,33,22,.85),rgba(17,12,9,.96));
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.04),0 12px 35px rgba(0,0,0,.2);
+}
+
+.server-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.server-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 21px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    background: rgba(219,155,89,.12);
+    border: 1px solid rgba(219,155,89,.25);
+}
+
+.server-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.server-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.server-name {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.server-arrow {
+    color: var(--gold);
+    font-size: 27px;
+}
+
+/* SETTINGS PAGE */
+
+#settings {
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+#settings::-webkit-scrollbar { display: none; }
+
+.settings-heading {
+    width: 100%;
+    margin-top: 23px;
+    margin-bottom: 25px;
+}
+
+.settings-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    color: var(--gold-light);
+    letter-spacing: 2px;
+}
+
+.settings-heading p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.settings-section {
+    width: 100%;
+    margin-bottom: 23px;
+}
+
+.section-label {
+    display: block;
+    margin: 0 0 11px 5px;
+    color: #b99a7c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2.5px;
+}
+
+.settings-card {
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: linear-gradient(135deg,rgba(48,33,24,.82),rgba(18,13,10,.96));
+    overflow: hidden;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.035);
+}
+
+.setting-row {
+    min-height: 76px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.setting-row + .setting-row {
+    border-top: 1px solid rgba(220,170,115,.10);
+}
+
+.setting-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.setting-name {
+    color: #f1dfca;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.setting-description {
+    color: #9c826a;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+
+/* LANGUAGE SWITCH */
+
+.language-switch {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0,0,0,.3);
+    border: 1px solid rgba(220,170,115,.15);
+    border-radius: 12px;
+}
+
+.lang-btn {
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: transparent;
+    border: none;
+    color: #a58d75;
+    font-size: 11px;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.lang-btn.selected {
+    background: linear-gradient(135deg,#f9d5a5,#d99b60);
+    color: #28170b;
+    box-shadow: 0 0 15px rgba(230,166,104,.25);
+}
+
+/* TOGGLE */
+
+.toggle {
+    width: 48px;
+    height: 27px;
+    flex-shrink: 0;
+    position: relative;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    background: #30251d;
+    transition: .3s;
+}
+
+.toggle::after {
+    content: "";
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #b89a7c;
+    transition: .3s;
+}
+
+.toggle.on {
+    background: linear-gradient(135deg,#f5c58d,#bd7e46);
+    border-color: #edbd89;
+    box-shadow: 0 0 15px rgba(230,166,104,.25);
+}
+
+.toggle.on::after {
+    left: 24px;
+    background: #fff1dc;
+    box-shadow: 0 0 8px rgba(255,255,255,.5);
+}
+
+.setting-row button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* TOAST */
+
+.toast {
+    position: absolute;
+    z-index: 20;
+    bottom: 30px;
+    left: 50%;
+    transform: translate(-50%,20px);
+    padding: 13px 20px;
+    border: 1px solid rgba(245,197,141,.3);
+    border-radius: 14px;
+    background: #241910;
+    color: var(--gold-light);
+    font-size: 12px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    box-shadow: 0 5px 25px rgba(0,0,0,.5);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+/* RESPONSIVE */
+
+@media (max-height: 700px) {
+    .vpn-header { height: 125px; }
+    .vpn-logo { width: 120px; height: 120px; }
+    .vpn-header::before { width: 190px; height: 160px; }
+    .connection-area { min-height: 190px; }
+    .server-card { padding: 11px 14px; }
+    .server-icon { width: 57px; height: 57px; font-size: 27px; }
+    .settings-heading { margin-top: 12px; margin-bottom: 17px; }
+    .settings-section { margin-bottom: 15px; }
+    .setting-row { min-height: 65px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.app.no-motion *, .app.no-motion *::before, .app.no-motion *::after {
+    animation: none !important;
+    transition: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<main class="app" id="app">
+
+<div class="ambient"></div>
+
+<div class="particles">
+    <i class="particle p1"></i>
+    <i class="particle p2"></i>
+    <i class="particle p3"></i>
+    <i class="particle p4"></i>
+    <i class="particle p5"></i>
+</div>
+
+<!-- HOME -->
+
+<section class="page active" id="home">
+
+    <div class="hero">
+        <img src="murup.png" alt="MURUP" draggable="false">
+    </div>
+
+    <div class="home-buttons">
+
+        <button class="primary-btn" id="startBtn" data-i18n="start">
+            НАЧАТЬ
+        </button>
+
+        <button class="secondary-btn" id="settingsBtn" data-i18n="settings">
+            НАСТРОЙКИ
+        </button>
+
+    </div>
+
+</section>
+
+<!-- VPN -->
+
+<section class="page" id="vpn">
+
+    <header class="vpn-header">
+
+        <button class="back" id="vpnBack">‹</button>
+
+        <img class="vpn-logo" src="murup.png" alt="MURUP" draggable="false">
+
+    </header>
+
+    <div class="connection-area">
+
+        <div class="orbit"></div>
+        <div class="orbit2"></div>
+        <div class="orbit3"></div>
+
+        <button class="connect-circle" id="connectBtn">
+
+            <svg class="power-icon" viewBox="0 0 48 48" fill="none">
+                <path d="M24 5V24"
+                      stroke="#FFE4BC"
+                      stroke-width="3.5"
+                      stroke-linecap="round"/>
+
+                <path d="M12.5 13.5C8.5 17 6 22 6 27.5C6 37.4 14.1 45.5 24 45.5C33.9 45.5 42 37.4 42 27.5C42 22 39.5 17 35.5 13.5"
+                      stroke="#FFE4BC"
+                      stroke-width="3.5"
+                      stroke-linecap="round"/>
+            </svg>
+
+            <span class="connect-text" id="connectText" data-i18n="connect">
+                ПОДКЛЮЧИТЬ
+            </span>
+
+        </button>
+
+        <div class="vpn-status" id="vpnStatus">
+            <span class="status-dot"></span>
+            <span id="statusText" data-i18n="disconnected">НЕ ПОДКЛЮЧЕНО</span>
+        </div>
+
+    </div>
+
+    <div class="server-card">
+
+        <div class="server-left">
+
+            <div class="server-icon">🌐</div>
+
+            <div class="server-info">
+
+                <span class="server-label" data-i18n="server">
+                    ВЫБОР СЕРВЕРА
+                </span>
+
+                <span class="server-name" data-i18n="automatic">
+                    АВТОМАТИЧЕСКИ
+                </span>
+
+            </div>
+
+        </div>
+
+        <span class="server-arrow">›</span>
+
+    </div>
+
+</section>
+
+<!-- SETTINGS -->
+
+<section class="page" id="settings">
+
+    <header class="topbar">
+
+        <button class="back" id="settingsBack">‹</button>
+
+        <div class="header-title">MURUP</div>
+
+    </header>
+
+    <div class="settings-heading">
+        <h1 data-i18n="settingsTitle">Настройки</h1>
+        <p data-i18n="settingsSubtitle">ПЕРСОНАЛИЗАЦИЯ ПРИЛОЖЕНИЯ</p>
+    </div>
+
+    <!-- LANGUAGE -->
+
+    <div class="settings-section">
+
+        <span class="section-label" data-i18n="general">ОБЩИЕ</span>
+
+        <div class="settings-card">
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <span class="setting-name" data-i18n="language">Язык</span>
+                    <span class="setting-description" data-i18n="languageDesc">Выбери язык приложения</span>
+                </div>
+
+                <div class="language-switch">
+
+                    <button class="lang-btn selected" id="ruBtn">RU</button>
+                    <button class="lang-btn" id="enBtn">EN</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NOTIFICATIONS -->
+
+    <div class="settings-section">
+
+        <span class="section-label" data-i18n="notificationsSection">УВЕДОМЛЕНИЯ</span>
+
+        <div class="settings-card">
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <span class="setting-name" data-i18n="notifications">Уведомления</span>
+                    <span class="setting-description" data-i18n="notificationsDesc">Настройка уведомлений приложения</span>
+                </div>
+
+                <button class="toggle" id="notificationsToggle" aria-label="Notifications" aria-pressed="false"></button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EXPERIENCE -->
+
+    <div class="settings-section">
+
+        <span class="section-label" data-i18n="experience">ВПЕЧАТЛЕНИЯ</span>
+
+        <div class="settings-card">
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <span class="setting-name" data-i18n="sounds">Звуки</span>
+                    <span class="setting-description" data-i18n="soundsDesc">Звуковые эффекты интерфейса</span>
+                </div>
+
+                <button class="toggle" id="soundsToggle" aria-label="Sounds" aria-pressed="false"></button>
+
+            </div>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <span class="setting-name" data-i18n="animations">Анимации</span>
+                    <span class="setting-description" data-i18n="animationsDesc">Плавные эффекты и свечение</span>
+                </div>
+
+                <button class="toggle on" id="animationsToggle" aria-label="Animations" aria-pressed="true"></button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="toast" id="toast"></div>
+
+</main>
+
+<script>
+
+/* ELEMENTS */
+
+const app = document.getElementById("app");
+
+const pages = {
+    home: document.getElementById("home"),
+    vpn: document.getElementById("vpn"),
+    settings: document.getElementById("settings")
+};
+
+let currentPage = "home";
+let connecting = false;
+let connectionTimer = null;
+let toastTimer = null;
+
+/* SAVED SETTINGS */
+
+function getSaved(key, fallback) {
+    try {
+        const value = localStorage.getItem("murup_" + key);
+        return value === null ? fallback : JSON.parse(value);
+    } catch {
+        return fallback;
+    }
+}
+
+function save(key, value) {
+    try {
+        localStorage.setItem("murup_" + key, JSON.stringify(value));
+    } catch {}
+}
+
+let preferences = {
+    language: getSaved("language", "ru"),
+    notifications: getSaved("notifications", false),
+    sounds: getSaved("sounds", false),
+    animations: getSaved("animations", true)
+};
+
+/* TRANSLATIONS */
+
+const translations = {
+
+ru: {
+    start: "НАЧАТЬ",
+    settings: "НАСТРОЙКИ",
+    settingsTitle: "Настройки",
+    settingsSubtitle: "ПЕРСОНАЛИЗАЦИЯ ПРИЛОЖЕНИЯ",
+    general: "ОБЩИЕ",
+    language: "Язык",
+    languageDesc: "Выбери язык приложения",
+    notificationsSection: "УВЕДОМЛЕНИЯ",
+    notifications: "Уведомления",
+    notificationsDesc: "Настройка уведомлений приложения",
+    experience: "ВПЕЧАТЛЕНИЯ",
+    sounds: "Звуки",
+    soundsDesc: "Звуковые эффекты интерфейса",
+    animations: "Анимации",
+    animationsDesc: "Плавные эффекты и свечение",
+    connect: "ПОДКЛЮЧИТЬ",
+    connecting: "ПОДКЛЮЧЕНИЕ...",
+    retry: "ПОВТОРИТЬ",
+    disconnected: "НЕ ПОДКЛЮЧЕНО",
+    searching: "ПОИСК СЕРВЕРА",
+    notConfigured: "СЕРВЕР НЕ НАСТРОЕН",
+    server: "ВЫБОР СЕРВЕРА",
+    automatic: "АВТОМАТИЧЕСКИ",
+    saved: "Настройки сохранены",
+    notificationInfo: "Настройка сохранена",
+    soundInfo: "Настройка звука сохранена",
+    animationInfo: "Настройка анимаций сохранена"
+},
+
+en: {
+    start: "START",
+    settings: "SETTINGS",
+    settingsTitle: "Settings",
+    settingsSubtitle: "APP PERSONALIZATION",
+    general: "GENERAL",
+    language: "Language",
+    languageDesc: "Choose your application language",
+    notificationsSection: "NOTIFICATIONS",
+    notifications: "Notifications",
+    notificationsDesc: "Application notification preferences",
+    experience: "EXPERIENCE",
+    sounds: "Sounds",
+    soundsDesc: "Interface sound effects",
+    animations: "Animations",
+    animationsDesc: "Smooth effects and glow",
+    connect: "CONNECT",
+    connecting: "CONNECTING...",
+    retry: "RETRY",
+    disconnected: "DISCONNECTED",
+    searching: "SEARCHING FOR SERVER",
+    notConfigured: "SERVER NOT CONFIGURED",
+    server: "SERVER SELECTION",
+    automatic: "AUTOMATIC",
+    saved: "Settings saved",
+    notificationInfo: "Preference saved",
+    soundInfo: "Sound preference saved",
+    animationInfo: "Animation preference saved"
+}
+};
+
+function t(key) {
+    return translations[preferences.language][key] || key;
+}
+
+/* LANGUAGE */
+
+function applyLanguage() {
+
+    document.documentElement.lang = preferences.language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = t(key);
+    });
+
+    document.getElementById("ruBtn").classList.toggle(
+        "selected", preferences.language === "ru"
+    );
+
+    document.getElementById("enBtn").classList.toggle(
+        "selected", preferences.language === "en"
+    );
+
+    if (connecting) {
+        document.getElementById("connectText").textContent = t("connecting");
+        document.getElementById("statusText").textContent = t("searching");
+    }
+}
+
+function setLanguage(language) {
+    preferences.language = language;
+    save("language", language);
+    applyLanguage();
+    showToast(t("saved"));
+}
+
+document.getElementById("ruBtn").addEventListener("click", () => setLanguage("ru"));
+document.getElementById("enBtn").addEventListener("click", () => setLanguage("en"));
+
+/* TOAST */
+
+function showToast(message) {
+
+    const toast = document.getElementById("toast");
+
+    clearTimeout(toastTimer);
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 1900);
+}
+
+/* TOGGLES */
+
+function updateToggle(id, value) {
+
+    const button = document.getElementById(id);
+
+    button.classList.toggle("on", value);
+    button.setAttribute("aria-pressed", String(value));
+}
+
+function setupToggle(id, key, message) {
+
+    updateToggle(id, preferences[key]);
+
+    document.getElementById(id).addEventListener("click", () => {
+
+        preferences[key] = !preferences[key];
+
+        save(key, preferences[key]);
+
+        updateToggle(id, preferences[key]);
+
+        if (key === "animations") {
+            app.classList.toggle("no-motion", !preferences.animations);
+        }
+
+        showToast(t(message));
+    });
+}
+
+setupToggle(
+    "notificationsToggle",
+    "notifications",
+    "notificationInfo"
+);
+
+setupToggle(
+    "soundsToggle",
+    "sounds",
+    "soundInfo"
+);
+
+setupToggle(
+    "animationsToggle",
+    "animations",
+    "animationInfo"
+);
+
+if (!preferences.animations) {
+    app.classList.add("no-motion");
+}
+
+/* OPTIONAL INTERFACE SOUND */
+
+function playClickSound() {
+
+    if (!preferences.sounds) return;
+
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        const context = new AudioContext();
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = 620;
+
+        gain.gain.setValueAtTime(.035, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .09);
+
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+
+        oscillator.start();
+        oscillator.stop(context.currentTime + .09);
+
+        oscillator.onended = () => context.close();
+
+    } catch {}
+}
+
+document.addEventListener("click", event => {
+    if (event.target.closest("button")) playClickSound();
+});
+
+/* NAVIGATION */
+
+function showPage(name) {
+
+    Object.entries(pages).forEach(([key, page]) => {
+        page.classList.toggle("active", key === name);
+    });
+
+    currentPage = name;
+
+    if (name !== "vpn") resetConnection();
+}
+
+document.getElementById("startBtn").addEventListener("click", () => {
+    showPage("vpn");
+});
+
+document.getElementById("settingsBtn").addEventListener("click", () => {
+    showPage("settings");
+});
+
+document.getElementById("vpnBack").addEventListener("click", () => {
+    showPage("home");
+});
+
+document.getElementById("settingsBack").addEventListener("click", () => {
+    showPage("home");
+});
+
+/* VPN INTERFACE - NO REAL SERVER YET */
+
+const connectBtn = document.getElementById("connectBtn");
+const connectText = document.getElementById("connectText");
+const vpnStatus = document.getElementById("vpnStatus");
+const statusText = document.getElementById("statusText");
+
+function resetConnection() {
+
+    clearTimeout(connectionTimer);
+
+    connecting = false;
+
+    connectBtn.classList.remove("loading");
+    vpnStatus.classList.remove("loading");
+
+    connectText.textContent = t("connect");
+    statusText.textContent = t("disconnected");
+}
+
+connectBtn.addEventListener("click", () => {
+
+    if (connecting) return;
+
+    connecting = true;
+
+    connectBtn.classList.add("loading");
+    vpnStatus.classList.add("loading");
+
+    connectText.textContent = t("connecting");
+    statusText.textContent = t("searching");
+
+    connectionTimer = setTimeout(() => {
+
+        connecting = false;
+
+        connectBtn.classList.remove("loading");
+        vpnStatus.classList.remove("loading");
+
+        connectText.textContent = t("retry");
+        statusText.textContent = t("notConfigured");
+
+    }, 1800);
+});
+
+/* BACK BUTTON */
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") showPage("home");
+});
+
+/* INITIALIZATION */
+
+applyLanguage();
+
+updateToggle("notificationsToggle", preferences.notifications);
+updateToggle("soundsToggle", preferences.sounds);
+updateToggle("animationsToggle", preferences.animations);
+
+</script>
+
+</body>
+</html>
